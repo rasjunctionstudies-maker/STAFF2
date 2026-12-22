@@ -37,7 +37,7 @@ dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 <div id="result" aria-live="polite"></div>
 </main>
 <script>
-// Data staff.csv se aata hai. Pehla column Staff No. hona chahiye.
+// Data comes from staff.csv. The first column must be Staff No.
 const result = document.getElementById("result");
 
 function parseCSV(text) {
@@ -67,18 +67,18 @@ function message(text) {
 document.getElementById("form").addEventListener("submit", async e => {
   e.preventDefault();
   const no = document.getElementById("no").value.trim().toLowerCase();
-  if (!no) return message("Staff number daliye.");
+  if (!no) return message("Please enter a staff number.");
   let rows;
   try {
     const res = await fetch("staff.csv", { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     rows = parseCSV(await res.text());
   } catch {
-    return message("staff.csv load nahi hui. Page ko GitHub link se kholiye aur dekhiye ki staff.csv upload hui hai.");
+    return message("Staff data could not be loaded. Please refresh the page and try again.");
   }
   const [head, ...staff] = rows;
   const found = staff.find(r => r[0].toLowerCase() === no);
-  if (!found) return message("Is number ka staff nahi mila. Number check karke dobara daliye.");
+  if (!found) return message("No staff found with this number. Please check and try again.");
   const dl = document.createElement("dl");
   head.forEach((h, i) => {
     if (!h || !found[i]) return;
